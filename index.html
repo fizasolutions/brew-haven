@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brew Haven — playable prototype</title>
+<title>Brew Haven: Cafe Story</title>
+<meta name="description" content="A cozy cafe you run one cup at a time. Pull the shot, steam the milk, pour the art.">
+<meta name="theme-color" content="#3F2A14">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brew Haven">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@700;800;900&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -20,6 +29,7 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
  background:linear-gradient(180deg,rgba(24,13,4,.5),rgba(24,13,4,0))}
 
 .b{position:relative;border:none;cursor:pointer;font-family:inherit;border-radius:16px;
+ align-items:center;justify-content:center;text-align:center;line-height:1.1;
  background:linear-gradient(180deg,#F8D77A,#E7A935);color:#4A2A0C;
  box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 3px 0 #C98B33,0 5px 8px rgba(40,20,8,.18)}
 .b:active,.b.dn{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 0 #C98B33,0 2px 5px rgba(40,20,8,.16)}
@@ -32,7 +42,7 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
 .b[disabled]{opacity:.45;cursor:default;transform:none}
 .ic{width:42px;height:42px;display:flex;align-items:center;justify-content:center}
 
-.hud{height:36px;border-radius:18px;background:rgba(26,14,5,.84);display:flex;align-items:center;gap:7px;padding:0 13px;color:#FFF6E8;font-weight:900}
+.hud{height:36px;border-radius:18px;flex:none;white-space:nowrap;background:rgba(26,14,5,.84);display:flex;align-items:center;gap:7px;padding:0 13px;color:#FFF6E8;font-weight:900}
 
 .bub{position:absolute;border:none;font-family:inherit;border-radius:15px;padding:0 10px;height:46px;
  display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FFFBF2,#F2E0C2);color:#3F2A14;
@@ -103,14 +113,16 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
 <!-- ================= FLOOR ================= -->
 <div class="view on" id="title">
 <img class="bg" src="art/title_bg.jpg" alt="">
-<div style="position:absolute;left:0;top:0;width:844px;height:390px;pointer-events:none;
- background:linear-gradient(90deg,rgba(38,20,7,.9) 0%,rgba(38,20,7,.86) 28%,rgba(38,20,7,.55) 54%,rgba(38,20,7,.12) 74%,rgba(38,20,7,0) 100%)"></div>
-<div style="position:absolute;left:64px;top:62px;width:392px">
- <p style="margin:0;font-size:12px;font-weight:900;letter-spacing:3.4px;color:#E7A935">A COZY CAFE SIM</p>
- <h1 style="margin:6px 0 0;font-family:Fraunces,Georgia,serif;font-size:54px;line-height:.95;font-weight:700;color:#FFFBF2">Brew<br>Haven</h1>
- <p style="margin:14px 0 0;font-size:15px;font-weight:700;color:#D8C4A4;line-height:1.45">Pull the shot, steam the milk, pour the art.<br>Keep them coming back.</p>
+<div style="position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(118% 92% at 14% 44%,rgba(126,74,28,.30) 0%,rgba(126,74,28,.10) 34%,rgba(126,74,28,0) 62%),linear-gradient(90deg,rgba(38,20,7,.92) 0%,rgba(38,20,7,.87) 24%,rgba(38,20,7,.62) 44%,rgba(38,20,7,.26) 60%,rgba(38,20,7,.05) 76%,rgba(38,20,7,0) 88%)"></div>
+<div style="position:absolute;left:64px;top:40px;width:392px">
+ <img src="icons/icon-512.png" alt="" width="54" height="54" style="display:block;border-radius:13px;
+  box-shadow:0 5px 14px rgba(0,0,0,.45),0 0 0 1px rgba(255,246,232,.14)">
+ <p style="margin:11px 0 0;font-size:11.5px;font-weight:900;letter-spacing:3.2px;color:#E7A935">A COZY CAFE SIM</p>
+ <h1 style="margin:4px 0 0;font-family:Fraunces,Georgia,serif;font-size:45px;line-height:.94;font-weight:700;color:#FFFBF2">Brew<br>Haven</h1>
+ <p style="margin:11px 0 0;font-size:14.5px;font-weight:700;color:#D8C4A4;line-height:1.4">Pull the shot, steam the milk, pour the art.<br>Keep them coming back.</p>
 </div>
-<button class="b n" id="wipe" style="display:none;position:absolute;right:16px;bottom:16px;height:34px;padding:0 14px;font-size:11.5px;font-weight:900;opacity:.85">Start over</button>
+<button class="b n" id="wipe" style="display:none;position:absolute;right:16px;bottom:16px;height:34px;padding:0 15px;white-space:nowrap;font-size:11.5px;font-weight:900;opacity:.85">Start over</button>
 <div style="position:absolute;left:64px;bottom:38px;display:flex;align-items:center;gap:14px">
  <button class="b" id="play" style="height:62px;padding:0 42px;font-family:Fraunces,Georgia,serif;font-size:25px;font-weight:700">Open the cafe</button>
  <span id="playNote" style="font-size:12.5px;font-weight:900;color:#A89470">Day 1 &middot; fresh beans</span>
@@ -142,15 +154,15 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
  <div class="hud"><span style="width:18px;height:18px;border-radius:50%;background:#F2C14E;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)"></span><span id="coins" style="font-size:16px">0</span></div>
  <div class="hud"><span style="font-size:13px;color:#C8B9A6">Day</span><span id="day" style="font-size:16px">1</span></div>
  <div class="hud" style="background:rgba(46,66,36,.86)"><span style="font-size:11px;color:#B8D8A0;letter-spacing:.7px">COZY</span><span id="cozy" style="font-size:15px;color:#E8F4DC">0</span></div>
-</div>
 
-<div class="hud" style="position:absolute;left:50%;top:12px;transform:translateX(-50%);gap:10px;height:38px">
+<div class="hud" style="margin-left:4px;gap:10px;height:38px">
  <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h10v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#F8D77A"/><path d="M14 9h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#F8D77A" stroke-width="2"/></svg>
  <span style="font-size:14px">Today's goal</span>
  <span style="width:92px;height:10px;border-radius:6px;background:rgba(255,246,232,.26);overflow:hidden;display:block"><span id="goalbar" style="display:block;width:0%;height:100%;background:linear-gradient(90deg,#8FB07A,#B8DC9A)"></span></span>
  <span style="font-size:15px;color:#A8D488"><span id="served">0</span><span style="color:#C8B9A6">/<span id="target">8</span></span></span>
 </div>
 
+</div>
 <div style="position:absolute;right:12px;top:12px;display:flex;gap:6px">
  <button class="b n" id="autoBtn" style="display:none;height:42px;padding:0 13px;font-size:12.5px;font-weight:900;align-items:center;gap:6px">
   <span id="autoDot" style="width:9px;height:9px;border-radius:50%;background:#6B9154"></span><span id="autoTxt">WAITER: AUTO</span></button>
@@ -1298,7 +1310,7 @@ rollMissions(); applyLoc(); draw();
 if(HASSAVE){
  $('play').textContent='Back to the cafe';
  $('playNote').textContent='Day '+S.day+' \u00b7 '+S.coins+' coins saved';
- $('wipe').style.display='flex';
+ $('wipe').style.display='inline-flex';
 }
 $('wipe').onclick=function(){ wipeSave(); location.reload(); };
 $('play').onclick=function(){
