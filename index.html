@@ -41,6 +41,14 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
 .b.n{background:linear-gradient(180deg,#F8EAD4,#DCC3A0);color:#3F2A14;box-shadow:inset 0 2px 0 #FFF,0 3px 0 #C0A37C,0 4px 7px rgba(40,20,8,.16)}
 .b.n:active,.b.n.dn{box-shadow:inset 0 2px 0 #FFF,0 1px 0 #C0A37C,0 2px 5px rgba(40,20,8,.14)}
 .b[disabled]{opacity:.45;cursor:default;transform:none}
+.adsim{position:fixed;inset:0;z-index:200;background:rgba(18,10,4,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.adsim .box{background:#FFFBF2;border-radius:20px;padding:20px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.adsim h3{margin:0 0 6px;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:700;color:#3F2A14}
+.adsim p{margin:0 0 14px;font-size:12.5px;color:#7A6246;line-height:1.45}
+.pack{display:flex;flex-direction:column;align-items:center;gap:2px;border:none;border-radius:15px;padding:9px 6px;
+ background:#FFFBF2;box-shadow:inset 0 0 0 2px #E2D2B6;font-family:inherit;cursor:pointer;position:relative}
+.pack:active{transform:translateY(1px)}
+#csPacks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:7px}
 .ic{width:42px;height:42px;display:flex;align-items:center;justify-content:center}
 
 .hud{height:36px;border-radius:18px;flex:none;white-space:nowrap;background:rgba(26,14,5,.84);display:flex;align-items:center;gap:7px;padding:0 13px;color:#FFF6E8;font-weight:900}
@@ -122,6 +130,16 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
  <p style="margin:11px 0 0;font-size:11.5px;font-weight:900;letter-spacing:3.2px;color:#E7A935">A COZY CAFE SIM</p>
  <h1 style="margin:4px 0 0;font-family:Fraunces,Georgia,serif;font-size:45px;line-height:.94;font-weight:700;color:#FFFBF2">Brew<br>Haven</h1>
  <p style="margin:11px 0 0;font-size:14.5px;font-weight:700;color:#D8C4A4;line-height:1.4">Pull the shot, steam the milk, pour the art.<br>Keep them coming back.</p>
+</div>
+<div id="homeTiles" style="position:absolute;right:34px;top:34px;width:352px">
+ <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+  <span style="font-family:Fraunces,Georgia,serif;font-size:15px;font-weight:700;color:#FFF6E8;text-shadow:0 2px 6px rgba(0,0,0,.6)">Manage the cafe</span>
+  <span style="margin-left:auto;display:flex;align-items:center;gap:5px;background:rgba(32,18,8,.72);border-radius:13px;padding:3px 10px">
+   <img src="art/ic_coin.png" alt="" style="height:14px;display:none">
+   <span style="width:12px;height:12px;border-radius:50%;background:#F2C14E;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)"></span>
+   <span id="homeCoins" style="font-size:13px;font-weight:900;color:#FFF6E8">0</span></span>
+ </div>
+ <div id="homeGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
 </div>
 <button class="b n" id="wipe" style="display:none;position:absolute;right:16px;bottom:16px;height:34px;padding:0 15px;white-space:nowrap;font-size:11.5px;font-weight:900;opacity:.85">Start over</button>
 <div style="position:absolute;left:64px;bottom:38px;display:flex;align-items:center;gap:14px">
@@ -247,6 +265,20 @@ html,body{margin:0;height:100%;background:#241508;font-family:Nunito,system-ui,s
  <button class="b r" id="act" style="height:58px;padding:0 32px;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:700">Grind</button>
 </div>
 </div>
+
+<div class="panel" id="coinshop" style="z-index:60"><div class="sheet" style="max-width:420px;max-height:92%;overflow-y:auto">
+ <div style="display:flex;align-items:center;gap:10px">
+  <h2 style="margin:0;font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:700;color:#3F2A14">Not enough coins</h2>
+  <button class="b n ic" id="csClose" aria-label="Close" style="margin-left:auto"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="#3F2A14" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+ </div>
+ <p id="csNeed" style="margin:8px 0 0;font-size:13px;color:#7A6246;line-height:1.5"></p>
+ <button class="b" id="csAd" style="margin-top:11px;width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:900">
+  <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#3F2A14"/></svg>
+  <span id="csAdTxt">Watch a short video</span></button>
+ <p style="margin:9px 0 0;font-size:11.5px;font-weight:900;letter-spacing:.6px;color:#A08A66">OR BUY COINS</p>
+ <div id="csPacks"></div>
+ <p style="margin:9px 0 0;font-size:10.5px;color:#A08A66;line-height:1.4">Coins also come from serving customers. Nothing here is needed to finish the game.</p>
+</div></div>
 
 <!-- ================= PANELS ================= -->
 <div class="panel" id="hub"><div class="sheet">
@@ -840,7 +872,9 @@ setTimeout(function(){spawn(0)},400); setTimeout(function(){spawn(2)},1500);
 
 /* ================= COUNTER ================= */
 var cs={live:false,phase:0,steps:[],pos:0,dir:1,speed:.8,zA:0,zB:0,cA:0,cB:0,scores:[],hold:false,fill:0,art:false,wp:0,devs:[],pts:[],pouring:false};
-function show(v){ ['title','floor','counter'].forEach(function(id){ $(id).classList.toggle('on',id===v) }); if(typeof drawTut==='function') drawTut(); }
+function show(v){ ['title','floor','counter'].forEach(function(id){ $(id).classList.toggle('on',id===v) });
+ if(v==='title'&&typeof renderHomeTiles==='function') renderHomeTiles();
+ if(typeof drawTut==='function') drawTut(); }
 $('toCounter').onclick=function(){ if(S.queue.length) openCounter(); };
 $('back').onclick=function(){ cs.live=false; show('floor'); draw(); };
 
@@ -1031,11 +1065,127 @@ function finish(){
 }
 
 /* ================= PANELS ================= */
-function openPanel(id){ $(id).classList.add('on'); }
+
+/* ================= ADS =================
+   Live AdMob units for Fiza Solutions. The app id that goes in AndroidManifest.xml
+   is ca-app-pub-2041629395867287~8718234167 - without it the app crashes on launch. */
+var AD_BANNER = 'ca-app-pub-2041629395867287/5525570948';   /* Brew Haven - Menu Banner   */
+var AD_INTER  = 'ca-app-pub-2041629395867287/7858101143';   /* Brew Haven - Day End       */
+var AD_REWARD = 'ca-app-pub-2041629395867287/1378800190';   /* Brew Haven - Rewarded Coins*/
+var REWARD_COINS = 50;   /* matches the reward amount set on the AdMob unit */
+
+var Ads = (function(){
+ var P = null, started = false, bannerOn = false;
+ function plug(){
+  if(P) return P;
+  try{ P = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) || null; }catch(e){ P = null; }
+  if(P && !started){ started = true; try{ P.initialize({}); }catch(e){} }
+  return P;
+ }
+ /* With no AdMob plugin (browser, or before you install it) a stand-in runs so the
+    whole flow stays testable. It is closeable after five seconds, as Play requires. */
+ function stand(title, note, cb){
+  var o = document.createElement('div'); o.className = 'adsim';
+  o.innerHTML = '<div class="box"><h3>' + title + '</h3><p>' + note + '</p><button class="b" style="width:100%;height:46px;font-size:14px;font-weight:900"></button></div>';
+  document.body.appendChild(o);
+  var b = o.querySelector('button'), n = 5;
+  b.disabled = true; b.textContent = 'Close in 5';
+  var t = setInterval(function(){
+   n--; b.textContent = n > 0 ? ('Close in ' + n) : 'Close';
+   if(n <= 0){ clearInterval(t); b.disabled = false; }
+  }, 1000);
+  b.onclick = function(){ if(b.disabled) return; clearInterval(t); o.remove(); if(cb) cb(true); };
+ }
+ return {
+  rewarded: function(cb){
+   var A = plug();
+   if(!A || !A.prepareRewardVideoAd){ stand('Rewarded video', 'A real video ad plays here in the published app. Watch it to the end and the coins are yours.', cb); return; }
+   A.prepareRewardVideoAd({ adId: AD_REWARD })
+    .then(function(){ return A.showRewardVideoAd(); })
+    .then(function(r){ cb(!!r); })
+    .catch(function(){ cb(false); });
+  },
+  interstitial: function(){
+   var A = plug();
+   if(!A || !A.prepareInterstitial) return;
+   A.prepareInterstitial({ adId: AD_INTER })
+    .then(function(){ return A.showInterstitial(); })
+    .catch(function(){});
+  },
+  /* Banners run ONLY while a menu panel is open. Never over the floor or the
+     counter: an ad in a spot the player taps during play breaks Play's
+     disruptive-ads policy and gets the app pulled. */
+  banner: function(on){
+   var A = plug();
+   if(!A || !A.showBanner) return;
+   if(on && !bannerOn){ bannerOn = true;
+    A.showBanner({ adId: AD_BANNER, position: 'BOTTOM_CENTER', size: 'ADAPTIVE_BANNER', margin: 0 }).catch(function(){ bannerOn = false; });
+   } else if(!on && bannerOn){ bannerOn = false; A.hideBanner().catch(function(){}); }
+  }
+ };
+})();
+
+/* ================= COINS ================= */
+var PACKS = [
+ { id:'coins_600',  c:600,  p:'$0.99', n:'Pocket change' },
+ { id:'coins_2000', c:2000, p:'$2.99', n:'A good week',  best:true },
+ { id:'coins_7000', c:7000, p:'$7.99', n:'The whole street' }
+];
+var Billing = {
+ buy: function(pack, cb){
+  var P = null;
+  try{ P = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases) || null; }catch(e){}
+  if(!P){ cb(false, 'Coin packs are not switched on yet. Watch a video for free coins instead.'); return; }
+  cb(false, 'Purchases are not finished yet.');
+ }
+};
+
+function afford(cost, what){
+ if(S.coins >= cost) return true;
+ openShop(cost, what);
+ return false;
+}
+function openShop(cost, what){
+ var short = Math.max(0, cost - S.coins);
+ $('csNeed').innerHTML = what
+  ? '<b>' + what + '</b> costs <b>' + cost + '</b> coins and you have <b>' + S.coins + '</b>. You are ' + short + ' short.'
+  : 'You are ' + short + ' coins short.';
+ $('csAdTxt').textContent = 'Watch a short video \u00b7 +' + REWARD_COINS + ' coins';
+ $('csPacks').innerHTML = PACKS.map(function(k){
+  return '<button class="pack" data-pack="' + k.id + '">' +
+   (k.best ? '<span style="position:absolute;top:-7px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:900;color:#FFF6E8;background:#4E7340;border-radius:7px;padding:2px 7px">BEST VALUE</span>' : '') +
+   '<img src="art/sack3.png" alt="" style="height:30px">' +
+   '<span style="font-size:13px;font-weight:900;color:#3F2A14">' + k.c + '</span>' +
+   '<span style="font-size:10px;color:#7A6246">coins</span>' +
+   '<span style="font-size:13px;font-weight:900;color:#B06A3F;margin-top:2px">' + k.p + '</span></button>';
+ }).join('');
+ Array.prototype.forEach.call($('csPacks').querySelectorAll('[data-pack]'), function(b){
+  b.onclick = function(){
+   var k = PACKS.filter(function(x){ return x.id === b.getAttribute('data-pack'); })[0];
+   if(!k) return;
+   Billing.buy(k, function(ok, msg){
+    if(ok){ S.coins += k.c; sfxCash(); saveGame(); closeShop(); draw(); refreshPanels(); }
+    else { $('csNeed').innerHTML = '<span style="color:#A8402C;font-weight:900">' + (msg || 'That did not go through.') + '</span>'; }
+   });
+  };
+ });
+ $('coinshop').classList.add('on');
+ try{ sfxTap(); }catch(e){}
+}
+function closeShop(){ $('coinshop').classList.remove('on'); last = performance.now(); }
+function refreshPanels(){
+ var m = { recipes:renderRec, upgrades:renderUpg, decorate:renderDec, backroom:renderBack, hub:renderHub };
+ for(var id in m){ if($(id) && $(id).classList.contains('on')) m[id](); }
+ if(typeof renderHomeTiles === 'function') renderHomeTiles();
+}
+
+function openPanel(id){ $(id).classList.add('on'); Ads.banner(true); }
 Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),function(b){
  b.onclick=function(){ var id=b.getAttribute('data-close');
   $(id).classList.remove('on'); last=performance.now();
-  if(id!=='hub'){ renderHub(); openPanel('hub'); } };
+  var onTitle = $('title') && $('title').classList.contains('on');
+  if(id!=='hub' && !onTitle){ renderHub(); openPanel('hub'); }
+  else { Ads.banner(false); if(onTitle) renderHomeTiles(); } };
 });
 $('autoBtn').onclick=function(){ S.auto=!S.auto; sfxTap(); saveGame(); draw(); };
 
@@ -1094,7 +1244,7 @@ function renderLoc(){
 
 function renderBack(){
  $('backCoins').textContent=S.coins;
- $('roast').disabled=S.coins<15||S.cells.indexOf(null)<0;
+ $('roast').disabled=S.cells.indexOf(null)<0;
  $('grid').innerHTML=S.cells.map(function(v,i){
   var t=v?TIERS[v]:null, sel=S.sel===i;
   return '<button data-cell="'+i+'" style="width:66px;height:66px;border:none;border-radius:15px;padding:0;overflow:hidden;position:relative;'+
@@ -1124,7 +1274,8 @@ function renderBack(){
  });
 }
 $('roast').onclick=function(){
- var i=S.cells.indexOf(null); if(i<0||S.coins<15)return;
+ var i=S.cells.indexOf(null); if(i<0)return;
+ if(!afford(15, 'A sack of beans'))return;
  S.coins-=15; S.cells[i]=1; sfxTap(); saveGame(); renderBack(); draw();
 };
 
@@ -1133,9 +1284,9 @@ function renderUpg(){
  $('upgList').innerHTML=UPG.map(function(u){
   var lv=S.up[u.id], n=u.cost.length, max=lv>=n, cost=max?0:u.cost[lv], can=!max&&S.coins>=cost;
   var pips=''; for(var k=0;k<n;k++) pips+='<span style="width:17px;height:6px;border-radius:3px;background:'+(k<lv?'#6B9154':'#DCC9A8')+'"></span>';
-  return '<button class="item'+(max?' own':'')+'" data-upg="'+u.id+'"'+((max||!can)?' disabled':'')+
-   ' style="border:none;font-family:inherit;text-align:left;cursor:'+(can?'pointer':'default')+';gap:11px;align-items:center;'+
-   (u.hire?'grid-column:1 / -1;':'')+'opacity:'+((!max&&!can)?'.55':'1')+'">'+
+  return '<button class="item'+(max?' own':'')+'" data-upg="'+u.id+'"'+(max?' disabled':'')+
+   ' style="border:none;font-family:inherit;text-align:left;cursor:'+(max?'default':'pointer')+';gap:11px;align-items:center;'+
+   (u.hire?'grid-column:1 / -1;':'')+'opacity:1">'+
    '<span style="width:56px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+
     '<img src="art/'+u.img+'" alt="" style="max-height:52px;max-width:56px"></span>'+
    '<span style="flex-grow:1;min-width:0">'+
@@ -1149,7 +1300,8 @@ function renderUpg(){
  Array.prototype.forEach.call($('upgList').querySelectorAll('[data-upg]'),function(b){
   b.onclick=function(){
    var u=UPG.filter(function(x){return x.id===b.getAttribute('data-upg')})[0];
-   if(!u)return; var lv=S.up[u.id]; if(lv>=u.cost.length||S.coins<u.cost[lv])return;
+   if(!u)return; var lv=S.up[u.id]; if(lv>=u.cost.length)return;
+   if(!afford(u.cost[lv], u.name))return;
    S.coins-=u.cost[lv]; S.up[u.id]=lv+1; sfxCash(); saveGame(); renderUpg(); draw();
   };
  });
@@ -1191,8 +1343,8 @@ function renderRec(){
  $('recCoins').textContent=S.coins;
  $('recList').innerHTML=DRINKS.map(function(d){
   var have=!d.unlock||S.menu[d.id], sel=S.special===d.id, can=S.coins>=(d.unlock||0);
-  return '<button class="item'+(sel?' sel':'')+'" data-rec="'+d.id+'"'+((!have&&!can)?' disabled':'')+
-   ' style="border:none;font-family:inherit;cursor:'+((have||can)?'pointer':'default')+';flex-direction:column;align-items:center;gap:4px;padding:9px 6px;opacity:'+((!have&&!can)?'.5':'1')+'">'+
+  return '<button class="item'+(sel?' sel':'')+'" data-rec="'+d.id+'"'+
+   ' style="border:none;font-family:inherit;cursor:pointer;flex-direction:column;align-items:center;gap:4px;padding:9px 6px;opacity:1">'+
    '<span style="height:46px;display:flex;align-items:flex-end;position:relative">'+
     '<img src="art/ic_'+d.ic+'.png" alt="" style="max-height:46px;'+(have?(d.tint?'filter:'+d.tint:''):'filter:grayscale(1);opacity:.3')+'">'+
     (have?'':'<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#F2E7D2;box-shadow:inset 0 0 0 2px #C8B396;display:flex;align-items:center;justify-content:center">'+
@@ -1209,7 +1361,7 @@ function renderRec(){
    var id=b.getAttribute('data-rec'), d=DRINKS.filter(function(x){return x.id===id})[0];
    if(!d)return;
    if(d.unlock&&!S.menu[id]){
-    if(S.coins<d.unlock)return;
+    if(!afford(d.unlock, d.name))return;
     S.coins-=d.unlock; S.menu[id]=true; sfxCash(); saveGame(); renderRec(); draw(); return;
    }
    S.special=(S.special===id)?null:id; sfxTap(); saveGame(); renderRec();
@@ -1221,8 +1373,8 @@ function renderDec(){
  $('decCoins').textContent=S.coins;
  $('decList').innerHTML=DECOR.map(function(d){
   var own=!!S.owned[d.id], can=S.coins>=d.cost;
-  return '<button class="item'+(own?' own':'')+'" data-dec="'+d.id+'"'+((own||!can)?' disabled':'')+
-   ' style="border:none;font-family:inherit;cursor:'+(own||!can?'default':'pointer')+';flex-direction:column;align-items:center;gap:5px;padding:9px 8px;opacity:'+((!own&&!can)?'.55':'1')+'">'+
+  return '<button class="item'+(own?' own':'')+'" data-dec="'+d.id+'"'+(own?' disabled':'')+
+   ' style="border:none;font-family:inherit;cursor:'+(own?'default':'pointer')+';flex-direction:column;align-items:center;gap:5px;padding:9px 8px;opacity:1">'+
    '<span style="height:52px;display:flex;align-items:flex-end"><img src="art/'+d.img+'" alt="" style="max-height:52px;max-width:72px"></span>'+
    '<span style="font-size:13px;font-weight:900;color:#3F2A14">'+d.name+'</span>'+
    '<span style="display:flex;align-items:center;gap:7px">'+
@@ -1233,7 +1385,8 @@ function renderDec(){
  Array.prototype.forEach.call($('decList').querySelectorAll('[data-dec]'),function(b){
   b.onclick=function(){
    var d=DECOR.filter(function(x){return x.id===b.getAttribute('data-dec')})[0];
-   if(!d||S.owned[d.id]||S.coins<d.cost)return;
+   if(!d||S.owned[d.id])return;
+   if(!afford(d.cost, d.name))return;
    S.coins-=d.cost; S.owned[d.id]=true; S.cozy+=d.cozy; saveGame();
    var el=$(d.el); if(el) el.style.display='block';
    sfxCash(); renderDec(); draw();
@@ -1274,6 +1427,9 @@ function endDay(){
  if(on){ bell(880,0,.5,.13); bell(1318,.14,.7,.11); }
 }
 function nextDay(){
+ /* A day has just closed and the player chose to move on: a natural break, which is
+    where Play allows a full-screen ad. Every other day, so it never nags. */
+ if(S.day % 2 === 0) Ads.interstitial();
  S.day++; S.target=Math.min(16,S.target+2); S.served=0; S.left=0; S.spawned=0; S.bad=0; S.lost=0;
  S.earned=0; S.tips=0; S.grades={g:0,s:0,b:0,r:0}; S.queue=[]; S.tables=[null,null,null]; GONE.length=0; S.running=true; rollMissions();
  saveGame();
@@ -1345,7 +1501,34 @@ function renderHub(){
    if(!h)return; $('hub').classList.remove('on'); h.r(); openPanel(h.id); sfxTap(); };
  });
 }
+function renderHomeTiles(){
+ $('homeCoins').textContent=S.coins;
+ $('homeGrid').innerHTML=HUB.map(function(h){
+  var flag = h.id==='missions'&&misReady();
+  return '<button class="item" data-home="'+h.id+'" style="border:none;font-family:inherit;cursor:pointer;'+
+   'align-items:center;gap:8px;padding:7px 9px;position:relative;text-align:left">'+
+   (flag?'<span style="position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#C2452F"></span>':'')+
+   '<span style="width:34px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+
+    '<img src="'+h.img+'" alt="" style="max-height:30px;max-width:34px"></span>'+
+   '<span style="font-size:12.5px;font-weight:900;color:#3F2A14;line-height:1.15">'+h.n+'</span></button>';
+ }).join('');
+ Array.prototype.forEach.call($('homeGrid').querySelectorAll('[data-home]'),function(b){
+  b.onclick=function(){ var h=HUB.filter(function(x){return x.id===b.getAttribute('data-home')})[0];
+   if(!h)return; h.r(); openPanel(h.id); sfxTap(); };
+ });
+}
 $('openHub').onclick=function(){ renderHub(); openPanel('hub'); sfxTap(); };
+renderHomeTiles();
+$('csClose').onclick=closeShop;
+$('csAd').onclick=function(){
+ var b=$('csAd'); if(b.disabled) return; b.disabled=true;
+ Ads.rewarded(function(ok){
+  b.disabled=false;
+  if(!ok){ $('csNeed').innerHTML='<span style="color:#A8402C;font-weight:900">That video did not finish, so no coins this time.</span>'; return; }
+  S.coins+=REWARD_COINS; sfxCash(); saveGame(); draw(); refreshPanels();
+  $('csNeed').innerHTML='<span style="color:#4E7340;font-weight:900">+'+REWARD_COINS+' coins. You now have '+S.coins+'.</span>';
+ });
+};
 })();
 </script>
 <script>
